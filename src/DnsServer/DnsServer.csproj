@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>DnsServer</AssemblyName>
+    <RootNamespace>DnsServer</RootNamespace>
+    <Version>1.0.0</Version>
+    <Description>Zero-dependency authoritative DNS server: wire-protocol codec, zone files, UDP/TCP serving.</Description>
+  </PropertyGroup>
+
+</Project>
