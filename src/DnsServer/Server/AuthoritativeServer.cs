@@ -78,8 +78,10 @@ public sealed class AuthoritativeServer : IDisposable
     {
         _zones = zones;
         _verbose = verbose;
-        _endpoint = new IPEndPoint(bind, port);
-        _udp = new UdpClient(_endpoint);
+        _udp = new UdpClient(new IPEndPoint(bind, port));
+        // Bind TCP to the same port UDP got (matters when port was 0 / ephemeral).
+        var actualPort = ((IPEndPoint)_udp.Client.LocalEndPoint!).Port;
+        _endpoint = new IPEndPoint(bind, actualPort);
         _tcp = new TcpListener(_endpoint);
     }
 
@@ -197,6 +199,12 @@ public sealed class AuthoritativeServer : IDisposable
         {
             Metrics.RecordError();
             if (_verbose) Log($"{remote} TCP error: {ex.Message}");
+        }
+        catch (Exception ex)
+        {
+            // Never let one bad connection fault the accept loop's worker task.
+            Metrics.RecordError();
+            Log($"{remote} TCP unexpected error: {ex.GetType().Name}: {ex.Message}");
         }
     }
 
