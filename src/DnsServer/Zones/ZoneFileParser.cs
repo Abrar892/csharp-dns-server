@@ -88,7 +88,7 @@ public static class ZoneFileParser
             var rdataTokens = tokens.Skip(i).ToList();
             var rdata = ParseRdata(type, rdataTokens, origin, lineNo);
             var recordTtl = ttl ?? defaultTtl;
-            if (type == RecordType.SOA && rdata is SoaRdata soa) defaultTtl = soa.Minimum;
+            if (type == RecordType.SOA && rdata is SoaRdata soaRdata) defaultTtl = soaRdata.Minimum;
 
             records.Add(new ResourceRecord { Name = name, Type = type, Class = cls, Ttl = recordTtl, Rdata = rdata });
             previousName = name;
