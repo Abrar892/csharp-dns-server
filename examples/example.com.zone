@@ -1,0 +1,31 @@
+; Example zone for DnsServer — a small fictional company zone.
+; Load it with: dotnet run -- serve --zone examples/example.com.zone --port 5353
+; Then:          dotnet run -- query www.example.com A --port 5353
+
+$ORIGIN example.com.
+$TTL 3600
+
+@       IN SOA  ns1.example.com. hostmaster.example.com. (
+                    2026120301 ; serial
+                    7200       ; refresh
+                    3600       ; retry
+                    1209600    ; expire
+                    3600 )     ; minimum
+
+        IN NS   ns1.example.com.
+        IN NS   ns2.example.com.
+        IN MX   10 mail.example.com.
+        IN TXT  "v=spf1 mx -all"
+
+ns1     IN A    192.0.2.53
+ns2     IN A    192.0.2.54
+mail    IN A    192.0.2.25
+        IN AAAA 2001:db8::25
+www     IN A    192.0.2.80
+        IN AAAA 2001:db8::80
+api     IN CNAME www.example.com.
+blog    IN CNAME www.example.com.
+_sip._tcp IN SRV 10 60 5060 sip.example.com.
+sip     IN A    192.0.2.90
+*       IN A    192.0.2.99
+        IN TXT  "catchall"
